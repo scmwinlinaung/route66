@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf6ee">
+<meta name="description" content="MICDROP — a content studio concept for healthcare voices. Clinical accuracy meets premium storytelling, with a live 3D studio hero.">
+<title>MICDROP — Where Healthcare Voices Get Heard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf6ee; --card:#fffdf7; --ink:#22252f; --muted:#6d7078;
+  --red:#ff5f65; --blue:#3a6df0; --yellow:#ffc531; --green:#2fbf71; --pink:#ff8fb2;
+  --border:2px solid var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque","DM Sans",sans-serif}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:0 0 10px 0;z-index:9}
+.skip:focus{left:0}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:999px}
+.mark{background:linear-gradient(104deg,transparent 2%,var(--yellow) 6%,var(--yellow) 94%,transparent 98%);padding:0 .12em;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:var(--border);border-radius:14px;padding:14px 22px;font-weight:700;font-size:13px;cursor:pointer;transition:.18s;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-red{background:var(--red);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ghost{background:var(--card);color:var(--ink)}
+/* nav */
+.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.03em}
+.brand span{color:var(--red)}
+.navlinks{display:flex;gap:28px;font-size:13.5px;font-weight:600;color:#43464e}
+.navlinks a{border-bottom:2px solid transparent;padding-bottom:2px}
+.navlinks a:hover{border-color:var(--yellow)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:0;border-bottom:var(--border);background:
+  radial-gradient(circle at 14% 20%, rgba(255,197,49,.18), transparent 26%),
+  radial-gradient(circle at 86% 10%, rgba(255,95,101,.12), transparent 24%),
+  radial-gradient(circle at 78% 88%, rgba(58,109,240,.10), transparent 28%), var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:26px;padding:46px 0 0}
+.hero h1{font-size:clamp(44px,5.8vw,72px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:22px 0}
+.hero-copy{font-size:16px;line-height:1.75;color:var(--muted);max-width:460px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:32px;display:flex;align-items:center;gap:10px;color:#55575e;font-size:12.5px;font-weight:600}
+.hero-note .dot{width:10px;height:10px;background:var(--red);border:var(--border);border-radius:50%;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.scene-wrap{height:500px;position:relative;min-width:0}
+.scene-wrap canvas{width:100%;height:100%;display:block}
+.scene-caption{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;letter-spacing:.16em;color:#8b8e96;text-transform:uppercase;font-weight:700}
+.chip{position:absolute;font-family:"Bricolage Grotesque";font-weight:700;font-size:12.5px;border:var(--border);border-radius:999px;padding:8px 14px;box-shadow:3px 3px 0 var(--ink);pointer-events:none}
+.chip.c1{background:var(--red);color:#fff;top:10%;left:2%;transform:rotate(-5deg)}
+.chip.c2{background:var(--yellow);top:56%;right:0;transform:rotate(4deg)}
+.chip.c3{background:#c9f3dd;bottom:14%;left:4%;transform:rotate(-3deg)}
+.hero-stat{border-top:var(--border);display:flex;justify-content:space-between;padding:20px 0;color:var(--ink);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;background:var(--yellow)}
+.hero-stat strong{font-family:"Bricolage Grotesque";font-size:19px;letter-spacing:-.02em;display:block;margin-bottom:3px}
+/* marquee ticker */
+.marquee{overflow:hidden;border-bottom:var(--border);background:var(--ink);color:var(--paper);padding:13px 0}
+.marquee-track{display:flex;width:max-content;animation:tick 26s linear infinite;font-family:"Bricolage Grotesque";font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.marquee-track span{padding:0 26px;white-space:nowrap}
+.marquee-track em{font-style:normal;color:var(--red)}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* sections */
+.section{padding:104px 0}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:52px}
+.section h2{font-size:clamp(34px,4.3vw,54px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:18px 0 0}
+.section-intro{max-width:380px;color:var(--muted);line-height:1.7;font-size:14.5px}
+/* gear — playful coloured cards */
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gear-card{border:var(--border);border-radius:20px;padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s;box-shadow:5px 5px 0 var(--ink)}
+.gear-card:nth-child(1){background:#ffe9ec}.gear-card:nth-child(2){background:#fff3d6}
+.gear-card:nth-child(3){background:#e3ecff}.gear-card:nth-child(4){background:#e2f8ea}
+.gear-card:nth-child(5){background:#ffe9f1}.gear-card:nth-child(6){background:#fdeaea}
+.gear-card:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.gear-card .num{font-size:11px;color:#5b5e66;letter-spacing:.15em;font-weight:700}
+.gear-card h3{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:24px 0 10px}
+.gear-card p{font-size:13.5px;color:#585b63;line-height:1.7;margin:0}
+.gear-card .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.gear-card .tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:4px 9px;background:var(--card)}
+.gear-icon{align-self:flex-end;width:46px;height:46px;border:var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--card)}
+/* offerings */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{border:var(--border);border-radius:16px;background:var(--card);padding:20px;box-shadow:4px 4px 0 var(--ink);transition:.2s;display:flex;gap:14px;align-items:flex-start}
+.service:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.service .icon{flex:none;width:42px;height:42px;border:var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--yellow)}
+.service:nth-child(2) .icon{background:var(--pink)}.service:nth-child(3) .icon{background:#c9f3dd}
+.service:nth-child(4) .icon{background:#e3ecff}.service:nth-child(5) .icon{background:var(--red);color:#fff}
+.service:nth-child(6) .icon{background:#fff3d6}
+.service h3{font-size:16.5px;font-weight:700;margin:2px 0 6px;letter-spacing:-.01em}
+.service p{font-size:12.5px;color:var(--muted);line-height:1.65;margin:0}
+/* statement */
+.statement{background:#fff3d6;border-top:var(--border);border-bottom:var(--border);padding:96px 0}
+.statement-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.statement blockquote{margin:0;font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(26px,3.6vw,42px);letter-spacing:-.03em;line-height:1.15}
+.statement blockquote span{color:var(--red);text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:6px;text-underline-offset:5px}
+.statement p{color:#585b63;line-height:1.8;font-size:14.5px;max-width:430px}
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:var(--border);border-radius:20px;background:var(--card);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.stat{padding:30px 24px;text-align:center;border-left:var(--border)}
+.stat:first-child{border-left:none}
+.stat b{font-family:"Bricolage Grotesque";font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;display:block}
+.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#8b8e96}
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.step{border:var(--border);border-radius:18px;background:var(--card);padding:22px;box-shadow:5px 5px 0 var(--ink);position:relative}
+.step:nth-child(odd){transform:rotate(-.6deg)}.step:nth-child(even){transform:rotate(.6deg)}
+.step b{display:inline-block;font-size:11px;background:var(--ink);color:var(--paper);border-radius:999px;padding:5px 12px;letter-spacing:.12em}
+.step:nth-child(1) b{background:var(--red)}.step:nth-child(2) b{background:var(--blue)}
+.step:nth-child(3) b{background:var(--green)}.step:nth-child(4) b{background:var(--ink)}
+.step h3{font-size:18px;font-weight:700;margin:20px 0 8px}
+.step p{font-size:13.5px;line-height:1.7;color:var(--muted)}
+/* cta band */
+.cta-band{border:var(--border);border-radius:24px;background:var(--red);color:#fff;padding:56px;display:flex;align-items:center;justify-content:space-between;gap:30px;box-shadow:7px 7px 0 var(--ink)}
+.cta-band h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;font-weight:800;line-height:1.05;max-width:560px;margin:14px 0}
+.cta-band p{color:#ffe3e4;font-size:14px}
+.cta-band .eyebrow{background:#fff;color:var(--ink)}
+/* contact */
+.contact{background:#f3eee2;border-top:var(--border)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:66px}
+.contact h2{font-size:46px;line-height:1.03;letter-spacing:-.03em;font-weight:800;margin:18px 0}
+.contact-copy{color:var(--muted);font-size:14.5px;line-height:1.8;max-width:370px}
+.contact-meta{margin-top:26px;display:grid;gap:10px;font-size:13px;font-weight:600}
+.contact-meta span{display:flex;align-items:center;gap:10px}
+.contact-meta .icon{width:34px;height:34px;border:var(--border);border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:15px}
+.form{background:var(--card);border:var(--border);padding:30px;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:7px 7px 0 var(--ink)}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:#4c4f57;letter-spacing:.08em}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:2px solid #d8d2c2;border-radius:11px;background:#fff;outline:none;font-size:13.5px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red)}
+.field textarea{min-height:90px;resize:vertical}
+.form small{grid-column:1/-1;color:#8b8e96;font-size:10.5px;line-height:1.5}
+.toast{display:none;padding:12px;border-radius:10px;background:#e2f8ea;border:2px solid var(--green);color:#175c39;font-size:12.5px;font-weight:600;grid-column:1/-1}
+/* footer */
+.footer{background:var(--ink);color:var(--paper);padding:38px 0}
+.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer p{font-size:11.5px;color:#a7abb5}
+@media(max-width:800px){
+  .navlinks{display:none}
+  .hero-grid{grid-template-columns:1fr;padding-top:36px}
+  .scene-wrap{height:380px;grid-row:1}
+  .hero-copy-wrap{grid-row:2}
+  .hero-stat{gap:16px;flex-wrap:wrap}.hero-stat>div{flex:1;min-width:140px}
+  .section{padding:76px 0}
+  .section-head,.statement-grid,.contact-grid{display:grid;grid-template-columns:1fr;gap:22px}
+  .gear{grid-template-columns:1fr}.gear-card{min-height:200px}
+  .services{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(odd){border-left:none}
+  .stat:nth-child(n+3){border-top:var(--border)}
+  .process{grid-template-columns:1fr 1fr}
+  .cta-band{display:block;padding:34px}.cta-band .btn{margin-top:16px}
+  .chip{display:none}
+  .contact h2{font-size:38px}
+}
+@media(max-width:480px){
+  .wrap{width:min(100% - 32px,1160px)}
+  .nav{height:72px}
+  .scene-wrap{height:300px}
+  .stats,.process{grid-template-columns:1fr}
+  .stat{border-left:none}
+  .stat:nth-child(n+2){border-top:var(--border)}
+  .form{grid-template-columns:1fr;padding:20px}
+  .field.full,.form small,.toast{grid-column:1}
+  .footer-row{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">MIC<span>DROP</span><span style="color:var(--ink)">.</span></a>
+      <div class="navlinks"><a href="#gear">The gear</a><a href="#offerings">What we make</a><a href="#numbers">By the numbers</a><a href="#process">How it works</a></div>
+      <a class="btn btn-red" href="#contact" style="padding:12px 20px">ROLL CAMERA ↗</a>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy-wrap">
+        <span class="eyebrow">A studio for healthcare voices</span>
+        <h1>Where healthcare's<br> best voices get <span class="mark">heard.</span></h1>
+        <p class="hero-copy">MICDROP is a concept content studio for clinics, hospitals and health brands — one team handling the story, the shoot and the publish, so expertise never gets lost in translation.</p>
+        <div class="hero-actions"><a class="btn btn-blue" href="#contact">START A PROJECT ↗</a><a class="btn btn-ghost" href="#gear">SEE THE GEAR</a></div>
+        <div class="hero-note"><span class="dot"></span> Recording now · story-first, gear-second</div>
+      </div>
+      <div class="scene-wrap" aria-label="Interactive 3D podcast studio">
+        <canvas id="three-scene"></canvas>
+        <div class="chip c1">● REC</div>
+        <div class="chip c2">Take two ✓</div>
+        <div class="chip c3">Story-first studio</div>
+        <div class="scene-caption">Drag / move your cursor · the studio, toy-sized</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stat"><div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div style="flex:1;min-width:140px"><strong>01</strong> One team, end to end</div><div style="flex:1;min-width:140px"><strong>02</strong> Studio or on location</div><div style="flex:1;min-width:140px"><strong>03</strong> Cut for real audiences</div></div></div>
+</header>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="tick"><span>Podcasts <em>✦</em></span><span>Brand films <em>✦</em></span><span>Short-form cuts <em>✦</em></span><span>Live capture <em>✦</em></span><span>Learning series <em>✦</em></span><span>Event coverage <em>✦</em></span></div></div>
+<main id="main">
+<section class="statement"><div class="wrap statement-grid"><div><span class="eyebrow" style="background:var(--red)">The idea</span><p style="font-size:12px;color:#7a6a3f;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:16px">Story first. Gear second.</p></div><div><blockquote>“Patients don't follow brands.<br> They follow <span>voices they trust.</span>”</blockquote><p>The most convincing voice in any field is the person who actually does the work. Our job is simple: put real experts in a well-lit room, hand them a great microphone, and make what they say travel.</p></div></div></section>
+<section class="section wrap" id="gear">
+  <div class="section-head"><div><span class="eyebrow">Under one roof</span><h2>Big-studio sound,<br> <span class="mark">small-crew</span> simplicity.</h2></div><p class="section-intro">Everything a great production needs, ready to go — so a shoot feels like showing up and talking, not logistics.</p></div>
+  <div class="gear">
+    <article class="gear-card"><div><div class="num">01 / PICTURE</div><h3>Cameras &amp; light</h3><p>Multi-camera cinema setups with film-grade lighting, so every frame looks intentional — never like a webcam.</p><div class="tags"><span class="tag">Multi-cam</span><span class="tag">Cinema glass</span><span class="tag">Lighting design</span></div></div><div class="gear-icon">🎥</div></article>
+    <article class="gear-card"><div><div class="num">02 / SOUND</div><h3>Quiet rooms, loud ideas</h3><p>Treated acoustics and isolated microphones. The kind of clean audio that keeps listeners past the first minute.</p><div class="tags"><span class="tag">Acoustics</span><span class="tag">Iso mics</span><span class="tag">Live mix</span></div></div><div class="gear-icon">🎙</div></article>
+    <article class="gear-card"><div><div class="num">03 / WORLDS</div><h3>Sets &amp; screens</h3><p>Green screen, virtual backgrounds and prompted talent — build any visual world without leaving the room.</p><div class="tags"><span class="tag">Green screen</span><span class="tag">Virtual sets</span><span class="tag">Teleprompter</span></div></div><div class="gear-icon">💡</div></article>
+    <article class="gear-card"><div><div class="num">04 / LIVE</div><h3>Live &amp; remote</h3><p>Stream an event as it happens, or bring two guests in different cities into one seamless conversation.</p><div class="tags"><span class="tag">Live streams</span><span class="tag">Remote guests</span><span class="tag">Switching</span></div></div><div class="gear-icon">📡</div></article>
+    <article class="gear-card"><div><div class="num">05 / POST</div><h3>Edit &amp; motion</h3><p>Editing, motion graphics and colour, with captions baked in — cut for retention, delivered platform-ready.</p><div class="tags"><span class="tag">Editing</span><span class="tag">Motion GFX</span><span class="tag">Captions</span></div></div><div class="gear-icon">✂</div></article>
+    <article class="gear-card"><div><div class="num">06 / ROAD</div><h3>On the road</h3><p>A compact mobile kit that packs the whole studio into a van — conferences, clinics and factory floors included.</p><div class="tags"><span class="tag">Mobile kit</span><span class="tag">On location</span><span class="tag">Fast setup</span></div></div><div class="gear-icon">🚐</div></article>
+  </div>
+</section>
+<section class="section wrap" id="offerings" style="padding-top:0">
+  <div class="section-head"><div><span class="eyebrow" style="background:var(--blue)">What we make</span><h2>Six formats.<br> <span class="mark">One</span> story each time.</h2></div><p class="section-intro">Pick the format that fits the message — or let us recommend one based on who needs to hear it.</p></div>
+  <div class="services">
+    <article class="service"><div class="icon">🎙</div><div><h3>Flagship podcast series</h3><p>A seasonal show that turns expertise into a publishing habit — recorded in blocks, released on rhythm.</p></div></article>
+    <article class="service"><div class="icon">🎬</div><div><h3>Founder &amp; team films</h3><p>Short cinematic portraits that show the people behind the practice — the trust-builder every brand needs once.</p></div></article>
+    <article class="service"><div class="icon">📱</div><div><h3>Short-form social cuts</h3><p>Every long recording becomes a month of vertical clips, captioned and hooked for the feed.</p></div></article>
+    <article class="service"><div class="icon">🎪</div><div><h3>Event &amp; conference capture</h3><p>Talks, panels and hallway moments recorded live and edited into shareable recaps within days.</p></div></article>
+    <article class="service"><div class="icon">🎓</div><div><h3>Learning series</h3><p>Structured explainers and courses that teach patiently — evergreen assets that keep working between uploads.</p></div></article>
+    <article class="service"><div class="icon">📦</div><div><h3>Campaign kits</h3><p>A focused burst of film, audio and stills around one launch, opening or announcement. In and out in a week.</p></div></article>
+  </div>
+</section>
+<section class="wrap" style="padding-bottom:100px" id="numbers"><div class="stats">
+  <div class="stat"><b style="color:var(--red)">40+</b><span>Episodes shipped*</span></div>
+  <div class="stat"><b style="color:var(--blue)">12</b><span>Formats &amp; lengths</span></div>
+  <div class="stat"><b style="color:var(--green)">3×</b><span>Cuts per recording*</span></div>
+  <div class="stat"><b style="color:var(--ink)">1</b><span>Team, end to end</span></div>
+</div><p style="text-align:center;color:#8b8e96;font-size:10.5px;margin-top:14px">*Demo placeholder numbers — replace with the client's verified figures before launch.</p></section>
+<section class="section wrap" id="process" style="padding-top:0"><div class="section-head"><div><span class="eyebrow" style="background:var(--green)">From hello to upload</span><h2>Four steps,<br> zero headaches.</h2></div><p class="section-intro">You bring the expertise. We bring everything else — including the coffee.</p></div><div class="process">
+  <div class="step"><b>STEP 01</b><h3>Say hello</h3><p>A short call about who you are, who needs to hear you, and what success looks like.</p></div>
+  <div class="step"><b>STEP 02</b><h3>Shape the story</h3><p>We propose the format, write the outline and design the set — approved before anyone sits down.</p></div>
+  <div class="step"><b>STEP 03</b><h3>Shoot day</h3><p>Turn up, sip coffee, talk. Multi-camera capture, prompted lines and a crew that keeps it fun.</p></div>
+  <div class="step"><b>STEP 04</b><h3>Ship &amp; grow</h3><p>Edited masters, vertical cuts and captions delivered platform-ready, on a schedule you can keep.</p></div>
+</div></section>
+<section class="wrap" style="padding-bottom:100px"><div class="cta-band"><div><span class="eyebrow">Your turn on the mic</span><h2>Your next customer starts listening before they book.</h2><p>Give them something worth hearing.</p></div><a class="btn btn-yellow" href="#contact">START THE CONVERSATION ↗</a></div></section>
+<section class="section contact" id="contact"><div class="wrap contact-grid"><div><span class="eyebrow" style="background:var(--red)">Rolling in 3… 2… 1</span><h2>Let's get you<br> on air.</h2><p class="contact-copy">Tell us about your practice and the audience you want to reach. We'll come back with a format, a plan and a quote.</p><div class="contact-meta"><span><span class="icon">📍</span> Your city, your studio address</span><span><span class="icon">📞</span> +00 000 000 0000</span><span><span class="icon">✉</span> hello@micdrop.example</span><span><span class="icon">🕰</span> Mon–Sat, 10 am – 8 pm</span></div><p class="contact-copy" style="font-size:11.5px;margin-top:26px">Demo note: replace this sample brand, contact details and form endpoint with the client's approved information before launch, and connect the form to a secure backend/CRM.</p></div>
+<form class="form" id="quote-form">
+  <div class="field"><label for="name">YOUR NAME</label><input id="name" name="name" placeholder="Full name" required></div>
+  <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+  <div class="field"><label for="service">WHAT DO YOU NEED?</label><select id="service" name="service"><option>Podcast series</option><option>Founder &amp; team film</option><option>Short-form social cuts</option><option>Event capture</option><option>Learning series</option><option>Campaign kit</option><option>Not sure yet</option></select></div>
+  <div class="field"><label for="field">FIELD / SPECIALTY</label><input id="field" name="field" placeholder="e.g. Dentistry"></div>
+  <div class="field full"><label for="message">TELL US ABOUT YOUR GOALS</label><textarea id="message" name="message" placeholder="Audience, format ideas, timeline..."></textarea></div>
+  <button class="btn btn-blue field full" type="submit">SEND MY ENQUIRY ↗</button>
+  <div class="toast" id="toast">Thanks! This demo form is not connected yet. Connect it to the client's CRM or secure form endpoint before publishing.</div>
+  <small>By submitting, you agree to be contacted about your enquiry. Add the client's privacy policy and secure form handling before launch.</small>
+</form></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><a class="brand" href="#top">MIC<span style="color:var(--red)">DROP</span><span>.</span></a><p>© 2026 MICDROP. DEMO BRAND — NOT A REAL STUDIO. DESIGN CONCEPT ONLY.</p><p>Thoughtfully made by Forma North Studio.</p></div></footer>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const canvas=document.querySelector('#three-scene');
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(31,1,.1,100);
+camera.position.set(0,.3,11.5);
+
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+
+/* warm studio lighting — golden-hour control-room feel */
+scene.add(new THREE.AmbientLight(0xffffff,.8));
+scene.add(new THREE.HemisphereLight(0xfff2d4,0xffd9a8,.7));
+const key=new THREE.DirectionalLight(0xfff1d8,2.0);key.position.set(4,7,6);scene.add(key);
+const fill=new THREE.DirectionalLight(0xdfe8ff,.7);fill.position.set(-6,2,4);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffd9a8,.7);rim.position.set(0,3,-6);scene.add(rim);
+
+/* palette shared with the page */
+const C={red:0xff5f65,pink:0xff8fb2,blue:0x3a6df0,blueLight:0x7d9bff,yellow:0xffc531,green:0x2fbf71,white:0xfdfdfb,cream:0xfff3d6,ink:0x2b2f3a};
+const mat=(color,rough=.42)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.02});
+const MAT={red:mat(C.red,.35),pink:mat(C.pink,.35),blue:mat(C.blue,.35),blueLight:mat(C.blueLight,.35),yellow:mat(C.yellow,.4),green:mat(C.green,.38),white:mat(C.white,.32),cream:mat(C.cream,.45),ink:mat(C.ink,.45),gray:mat(0xb9bec9,.4)};
+
+const group=new THREE.Group();scene.add(group);
+const FLOOR=-1.72;
+
+/* ---------- ON AIR sign (back-left, flickering) ---------- */
+function makeSignTexture(){
+  const c=document.createElement('canvas');c.width=512;c.height=224;
+  const x=c.getContext('2d');
+  x.fillStyle='#d64550';x.fillRect(0,0,512,224);
+  x.strokeStyle='#ffffff';x.lineWidth=10;x.strokeRect(14,14,484,196);
+  x.fillStyle='#ffffff';x.font='800 86px sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillText('ON AIR',256,116);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const sign=new THREE.Group();group.add(sign);sign.position.set(-2.5,1.55,-1.3);sign.rotation.y=.42;
+const signGlowMat=new THREE.MeshBasicMaterial({map:makeSignTexture()});
+const signFace=new THREE.Mesh(new THREE.PlaneGeometry(2.1,.92),signGlowMat);sign.add(signFace);
+const signFrame=new THREE.Mesh(new RoundedBoxGeometry(2.26,1.08,.14,4,.05),MAT.ink);signFrame.position.z=-.06;sign.add(signFrame);
+/* little mounting stem */
+const signStem=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.7,12),MAT.ink);signStem.position.set(0,-.85,-.1);sign.add(signStem);
+const signBase=new THREE.Mesh(new THREE.CylinderGeometry(.3,.34,.1,20),MAT.ink);signBase.position.set(0,-1.22,-.1);sign.add(signBase);
+
+/* ---------- condenser mic on boom stand (center, the star) ---------- */
+const mic=new THREE.Group();group.add(mic);mic.position.set(-.1,FLOOR,0);
+const mBase=new THREE.Mesh(new THREE.CylinderGeometry(.62,.7,.14,32),MAT.ink);mBase.position.y=.07;mic.add(mBase);
+const mPole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.6,16),MAT.ink);mPole.position.y=1.4;mic.add(mPole);
+const mBoom=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.5,12),MAT.ink);mBoom.position.set(.55,2.62,0);mBoom.rotation.z=-1.15;mic.add(mBoom);
+const mWire=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.5,8),MAT.ink);mWire.position.set(1.18,2.42,0);mic.add(mWire);
+/* shock-mount cradle */
+const cradle=new THREE.Mesh(new THREE.TorusGeometry(.22,.03,10,28),MAT.gray);cradle.position.set(1.18,2.12,0);mic.add(cradle);
+/* mic body + grille */
+const mBody=new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.62,24),MAT.gray);mBody.position.set(1.18,1.76,0);mic.add(mBody);
+const mGrille=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.3,24),new THREE.MeshStandardMaterial({color:0x8f95a3,roughness:.5,metalness:.15}));mGrille.position.set(1.18,2.2,0);mic.add(mGrille);
+const mCap=new THREE.Mesh(new THREE.SphereGeometry(.19,20,14,0,6.29,0,1.4),MAT.gray);mCap.position.set(1.18,2.34,0);mic.add(mCap);
+for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.195,.012,8,32),MAT.ink);ring.rotation.x=Math.PI/2;ring.position.set(1.18,2.12+i*.1,0);mic.add(ring)}
+/* small brand dot on the body */
+const mDot=new THREE.Mesh(new THREE.CircleGeometry(.05,16),new THREE.MeshBasicMaterial({color:C.red}));mDot.position.set(1.02,1.76,.13);mDot.rotation.y=-.9;mic.add(mDot);
+
+/* ---------- headphones on a stand (front-left) ---------- */
+const hp=new THREE.Group();group.add(hp);hp.position.set(-2.0,FLOOR,1.35);hp.rotation.y=.5;
+const hStand=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.1,12),MAT.ink);hStand.position.y=.55;hp.add(hStand);
+const hFoot=new THREE.Mesh(new THREE.CylinderGeometry(.32,.36,.1,20),MAT.ink);hFoot.position.y=.05;hp.add(hFoot);
+const hHook=new THREE.Mesh(new THREE.TorusGeometry(.1,.025,8,20,Math.PI),MAT.ink);hHook.position.y=1.12;hHook.rotation.z=Math.PI;hp.add(hHook);
+/* the phones themselves hang on the hook and sway */
+const phones=new THREE.Group();phones.position.y=1.02;hp.add(phones);
+const band=new THREE.Mesh(new THREE.TorusGeometry(.42,.05,12,32,Math.PI),MAT.red);band.position.y=.12;phones.add(band);
+[-1,1].forEach(s=>{
+  const cup=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.14,24),MAT.red);cup.rotation.z=Math.PI/2;cup.position.set(s*.42,.1,0);phones.add(cup);
+  const pad=new THREE.Mesh(new THREE.TorusGeometry(.14,.05,10,24),MAT.ink);pad.rotation.y=Math.PI/2;pad.position.set(s*.49,.1,0);phones.add(pad);
+});
+
+/* ---------- cinema camera on tripod (right) ---------- */
+const cam=new THREE.Group();group.add(cam);cam.position.set(2.45,FLOOR,.35);cam.rotation.y=-.55;
+[-1,0,1].forEach((s,i)=>{
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.03,1.9,10),MAT.ink);
+  leg.position.set(s*.35,.85,Math.abs(s)*.3-.15);
+  leg.rotation.z=s*.24;leg.rotation.x=(i===1?-.3:.18);
+  cam.add(leg);
+});
+const camBody=new THREE.Mesh(new RoundedBoxGeometry(1.0,.6,.7,4,.1),MAT.ink);camBody.position.y=2.15;cam.add(camBody);
+const camLens=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.5,24),MAT.gray);camLens.rotation.x=Math.PI/2+.1;camLens.position.set(0,2.1,.55);cam.add(camLens);
+const camGlass=new THREE.Mesh(new THREE.CircleGeometry(.17,24),new THREE.MeshStandardMaterial({color:0x3a4b8f,roughness:.2,metalness:.4}));camGlass.position.set(0,2.14,.81);camGlass.rotation.x=.1;cam.add(camGlass);
+const camHandle=new THREE.Mesh(new THREE.CapsuleGeometry(.04,.5,4,10),MAT.ink);camHandle.position.set(0,2.55,0);cam.add(camHandle);
+/* blinking REC light */
+const recLight=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:C.red}));recLight.position.set(.32,2.36,.36);cam.add(recLight);
+/* small flip-out screen */
+const camScreen=new THREE.Mesh(new RoundedBoxGeometry(.34,.26,.03,2,.02),MAT.blueLight);camScreen.position.set(-.5,2.0,.35);camScreen.rotation.y=.7;cam.add(camScreen);
+
+/* ---------- clapperboard (front-center, clapping itself) ---------- */
+const clap=new THREE.Group();group.add(clap);clap.position.set(.75,FLOOR+.02,1.6);clap.rotation.y=-.35;clap.rotation.x=-.12;clap.scale.setScalar(.9);
+const cBoard=new THREE.Mesh(new RoundedBoxGeometry(1.1,.8,.07,3,.03),MAT.ink);cBoard.position.y=.4;clap.add(cBoard);
+const cFace=new THREE.Mesh(new THREE.PlaneGeometry(.98,.68),MAT.white);cFace.position.set(0,.4,.041);clap.add(cFace);
+/* clapper sticks — top one pivots at the left end */
+const cStickBot=new THREE.Mesh(new RoundedBoxGeometry(1.1,.16,.07,2,.03),MAT.ink);cStickBot.position.set(0,.86,.035);clap.add(cStickBot);
+const cTopJaw=new THREE.Group();cTopJaw.position.set(-.55,.94,.035);clap.add(cTopJaw);
+const cStickTop=new THREE.Mesh(new RoundedBoxGeometry(1.1,.16,.07,2,.03),MAT.ink);cStickTop.position.x=.55;cTopJaw.add(cStickTop);
+for(let i=0;i<6;i++){
+  const st=new THREE.Mesh(new RoundedBoxGeometry(.13,.16,.075,1,.01),i%2?MAT.white:MAT.ink);
+  st.position.set(-.42+i*.17,0,0);cTopJaw.add(st);
+  const sb=new THREE.Mesh(new RoundedBoxGeometry(.13,.16,.075,1,.01),i%2?MAT.ink:MAT.white);
+  sb.position.set(-.42+i*.17,-.08,0);cStickBot.add(sb);
+}
+
+/* ---------- equalizer bars (back-right, dancing) ---------- */
+const eq=new THREE.Group();group.add(eq);eq.position.set(1.6,FLOOR,-1.15);
+const eqBars=[];
+for(let i=0;i<9;i++){
+  const b=new THREE.Mesh(new RoundedBoxGeometry(.22,.1,.22,2,.04),i%3===0?MAT.yellow:i%3===1?MAT.red:MAT.blue);
+  b.position.set((i-4)*.32,.1,0);eq.add(b);eqBars.push(b);
+}
+const eqShelf=new THREE.Mesh(new RoundedBoxGeometry(3.2,.08,.5,2,.03),MAT.ink);eqShelf.position.y=-.02;eq.add(eqShelf);
+
+/* ---------- floating sparkles ---------- */
+const sparkleMat=new THREE.MeshBasicMaterial({color:C.yellow,transparent:true});
+const sparkles=[];
+for(let i=0;i<9;i++){
+  const s=new THREE.Mesh(new THREE.OctahedronGeometry(.05+Math.random()*.05),sparkleMat.clone());
+  s.position.set((Math.random()-.5)*7,FLOOR+.8+Math.random()*2.6,(Math.random()-.5)*2+.4);
+  s.userData={ph:Math.random()*6.28};
+  scene.add(s);sparkles.push(s);
+}
+
+/* ---------- soft contact shadows ---------- */
+const shadowMat=new THREE.MeshBasicMaterial({color:0x3a3128,transparent:true,opacity:.16});
+[[-.1,0,1.1],[-2.0,1.35,.55],[2.45,.35,.8],[.75,1.6,.7],[1.6,-1.15,1.2]].forEach(([x,z,r])=>{
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(r,32),shadowMat);
+  sh.rotation.x=-Math.PI/2;sh.position.set(x,FLOOR+.01,z);group.add(sh);
+});
+
+/* ---------- ground line under the composition ---------- */
+const groundLine=new THREE.Mesh(new THREE.BoxGeometry(7.6,.03,.04),new THREE.MeshBasicMaterial({color:C.ink}));
+groundLine.position.set(.2,FLOOR,-1.9);group.add(groundLine);
+
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);resize();
+
+let pointerX=0,pointerY=0,dragging=false,lastX=0,spinOffset=0;
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;if(dragging){spinOffset+=(e.clientX-lastX)*.006;lastX=e.clientX}});
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX});
+addEventListener('pointerup',()=>dragging=false);
+
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  group.rotation.y=spinOffset+Math.sin(t*.9)*.25+pointerX*.14;
+  group.rotation.x=pointerY*.05+Math.sin(t*.8)*.03;
+  group.position.y=Math.sin(t*2.0)*.1;
+  /* ON AIR sign: mostly lit, with an occasional flicker dip */
+  const flicker=(Math.sin(t*7.3)>.94?1:0)+(Math.sin(t*23.7)>.97?.5:0);
+  signGlowMat.color.setScalar(1-flicker*.7);
+  sign.position.y=1.55+Math.sin(t*1.6)*.04;
+  /* mic: the star — gentle sway, spinning grille */
+  mic.rotation.z=Math.sin(t*2.2)*.06;
+  mGrille.rotation.y=t*.8;
+  cradle.rotation.z=Math.sin(t*2.2)*.1;
+  /* headphones sway on their hook */
+  phones.rotation.z=Math.sin(t*2.6)*.28;
+  /* camera pans slowly; REC light blinks */
+  cam.rotation.y=-.55+Math.sin(t*.7)*.3;
+  recLight.visible=Math.sin(t*4)>0;
+  /* clapperboard: open… snap! every ~2.4s */
+  const cyc=t%2.4;
+  const open=cyc<.9?Math.sin(cyc/.9*Math.PI)*.5:0;
+  cTopJaw.rotation.z=open;
+  if(cyc>=.9&&cyc<1.15){clap.position.y=FLOOR+.02+Math.abs(Math.sin((cyc-.9)/.25*Math.PI))*.06}
+  else clap.position.y=FLOOR+.02;
+  /* equalizer bars dance like the audio is hot */
+  eqBars.forEach((b,i)=>{const h=.2+Math.abs(Math.sin(t*5+i*1.31))*1.5;b.scale.y=h;b.position.y=.06+h*.05});
+  /* sparkles twinkle */
+  sparkles.forEach(s=>{const k=(Math.sin(t*8+s.userData.ph)+1)/2;s.scale.setScalar(.25+k);s.rotation.y=t*4;s.material.opacity=k});
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+<script>
+const tick=document.querySelector('#tick');tick.innerHTML+=tick.innerHTML; /* duplicate for seamless loop */
+document.querySelector('#quote-form').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#toast').style.display='block';});
+</script>
+</body>
+</html>
